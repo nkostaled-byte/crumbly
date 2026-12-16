@@ -4,6 +4,8 @@ Single-page site for Crumbly, a small-batch cookie bakery. One self-contained `i
 
 **Live:** https://crumbly.mygrafixmedia.com/
 
+Deploys automatically on every push to `main` via Cloudflare Pages (GitHub integration, no build step).
+
 ## Local preview
 
 Serve this folder with any static file server, then open the URL it prints:
