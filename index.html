@@ -23,8 +23,17 @@
 <meta name="twitter:image" content="https://crumbly.mygrafixmedia.com/assets/og-image.png">
 <meta name="twitter:image:alt" content="Crumbly — a stack of chocolate chip cookies in front of the giant Crumbly wordmark on a caramel background.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23D9B98C'/%3E%3Ccircle cx='22' cy='24' r='5' fill='%232A1B12'/%3E%3Ccircle cx='42' cy='20' r='4' fill='%232A1B12'/%3E%3Ccircle cx='36' cy='40' r='6' fill='%232A1B12'/%3E%3Ccircle cx='18' cy='43' r='4' fill='%232A1B12'/%3E%3C/svg%3E">
-<link rel="preload" as="image" href="assets/heroes/choc-chip-hero.webp" type="image/webp" fetchpriority="high">
-<script>document.documentElement.classList.add('js');</script>
+<link rel="preload" as="image" href="assets/heroes/choc-chip-hero.webp?v=2" type="image/webp" fetchpriority="high">
+<script>
+document.documentElement.classList.add('js');
+window.__crumblyImgFallback = function(e){
+  var img = e.currentTarget && e.currentTarget.tagName === 'IMG' ? e.currentTarget : e.target;
+  if (!img || img.tagName !== 'IMG' || img.dataset.fb) return;
+  var s = img.getAttribute('src') || '';
+  if (s.indexOf('.webp') !== -1){ img.dataset.fb = '1'; img.src = s.replace('.webp', '.png'); }
+};
+document.addEventListener('error', window.__crumblyImgFallback, true);
+</script>
 <style>
 @font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url('assets/fonts/poppins-400.woff2') format('woff2');}
 @font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url('assets/fonts/poppins-500.woff2') format('woff2');}
@@ -695,8 +704,8 @@ html.js .story-copy .sp{ opacity: .15; }
         <article class="flavour-card" style="--bg:#D9B98C" data-reveal>
           <div class="fc-top"><span class="fc-no">01</span></div>
           <div class="fc-media" aria-hidden="true">
-            <img class="fc-cookie" src="assets/heroes/choc-chip-hero.webp" alt="" loading="lazy" width="1024" height="1024">
-            <img class="fc-bit" src="assets/pieces/choc-chip-2.webp" alt="" loading="lazy">
+            <img class="fc-cookie" src="assets/heroes/choc-chip-hero.webp?v=2" alt="" loading="lazy" width="1024" height="1024">
+            <img class="fc-bit" src="assets/pieces/choc-chip-2.webp?v=2" alt="" loading="lazy">
           </div>
           <div class="fc-body">
             <h3 class="fc-name">Choc Chip</h3>
@@ -707,8 +716,8 @@ html.js .story-copy .sp{ opacity: .15; }
         <article class="flavour-card" style="--bg:#B79C8C" data-reveal>
           <div class="fc-top"><span class="fc-no">02</span></div>
           <div class="fc-media" aria-hidden="true">
-            <img class="fc-cookie" src="assets/heroes/double-choc-hero.webp" alt="" loading="lazy" width="1024" height="1024">
-            <img class="fc-bit" src="assets/pieces/double-choc-2.webp" alt="" loading="lazy">
+            <img class="fc-cookie" src="assets/heroes/double-choc-hero.webp?v=2" alt="" loading="lazy" width="1024" height="1024">
+            <img class="fc-bit" src="assets/pieces/double-choc-2.webp?v=2" alt="" loading="lazy">
           </div>
           <div class="fc-body">
             <h3 class="fc-name">Double Choc</h3>
@@ -719,8 +728,8 @@ html.js .story-copy .sp{ opacity: .15; }
         <article class="flavour-card" style="--bg:#F2AFC0" data-reveal>
           <div class="fc-top"><span class="fc-no">03</span></div>
           <div class="fc-media" aria-hidden="true">
-            <img class="fc-cookie" src="assets/heroes/red-velvet-hero.webp" alt="" loading="lazy" width="1024" height="1024">
-            <img class="fc-bit" src="assets/pieces/red-velvet-2.webp" alt="" loading="lazy">
+            <img class="fc-cookie" src="assets/heroes/red-velvet-hero.webp?v=2" alt="" loading="lazy" width="1024" height="1024">
+            <img class="fc-bit" src="assets/pieces/red-velvet-2.webp?v=2" alt="" loading="lazy">
           </div>
           <div class="fc-body">
             <h3 class="fc-name">Red Velvet</h3>
@@ -731,8 +740,8 @@ html.js .story-copy .sp{ opacity: .15; }
         <article class="flavour-card" style="--bg:#E3D2B3" data-reveal>
           <div class="fc-top"><span class="fc-no">04</span></div>
           <div class="fc-media" aria-hidden="true">
-            <img class="fc-cookie" src="assets/heroes/oatmeal-hero.webp" alt="" loading="lazy" width="1024" height="1024">
-            <img class="fc-bit" src="assets/pieces/oatmeal-2.webp" alt="" loading="lazy">
+            <img class="fc-cookie" src="assets/heroes/oatmeal-hero.webp?v=2" alt="" loading="lazy" width="1024" height="1024">
+            <img class="fc-bit" src="assets/pieces/oatmeal-2.webp?v=2" alt="" loading="lazy">
           </div>
           <div class="fc-body">
             <h3 class="fc-name">Oatmeal</h3>
@@ -751,10 +760,10 @@ html.js .story-copy .sp{ opacity: .15; }
           <h2 class="story-copy" id="story-title">We bake in small batches because <span class="hl">good cookies don't rush.</span> Real butter, proper chocolate, and a little patience — that's the whole trick. Nothing sits on a shelf: it goes from the tray to the box to you.</h2>
         </div>
         <div class="story-art" data-reveal style="--y:40px;--dur:.9s" aria-hidden="true">
-          <img class="story-cookie" src="assets/heroes/red-velvet-hero.webp" alt="" loading="lazy" width="1024" height="1024">
-          <img class="story-bit story-bit-a" src="assets/pieces/red-velvet-2.webp" alt="" loading="lazy">
-          <img class="story-bit story-bit-b" src="assets/pieces/double-choc-1.webp" alt="" loading="lazy">
-          <img class="story-mascot" src="assets/mascot/mascot.webp" alt="" loading="lazy" width="640" height="610">
+          <img class="story-cookie" src="assets/heroes/red-velvet-hero.webp?v=2" alt="" loading="lazy" width="1024" height="1024">
+          <img class="story-bit story-bit-a" src="assets/pieces/red-velvet-2.webp?v=2" alt="" loading="lazy">
+          <img class="story-bit story-bit-b" src="assets/pieces/double-choc-1.webp?v=2" alt="" loading="lazy">
+          <img class="story-mascot" src="assets/mascot/mascot.webp?v=2" alt="" loading="lazy" width="640" height="610">
         </div>
       </div>
       <ul class="stats" data-stagger="150" data-stagger-base="120">
@@ -778,19 +787,19 @@ html.js .story-copy .sp{ opacity: .15; }
           <span class="step-no" aria-hidden="true">01</span>
           <h3 class="step-title">Mix, slowly.</h3>
           <p class="step-copy">Real butter, brown sugar and bread flour, folded just until it holds. No mixer racing the clock.</p>
-          <img class="step-img" src="assets/pieces/choc-chip-2.webp" alt="" loading="lazy">
+          <img class="step-img" src="assets/pieces/choc-chip-2.webp?v=2" alt="" loading="lazy">
         </li>
         <li class="step" data-reveal>
           <span class="step-no" aria-hidden="true">02</span>
           <h3 class="step-title">Rest the dough.</h3>
           <p class="step-copy">Into the cold overnight. The flour drinks the butter, the chips get friendly, and the flavour deepens while nobody watches.</p>
-          <img class="step-img" src="assets/pieces/double-choc-1.webp" alt="" loading="lazy">
+          <img class="step-img" src="assets/pieces/double-choc-1.webp?v=2" alt="" loading="lazy">
         </li>
         <li class="step" data-reveal>
           <span class="step-no" aria-hidden="true">03</span>
           <h3 class="step-title">Bake in small batches.</h3>
           <p class="step-copy">Ten minutes until the edges set and the middles still wobble. Then one minute on the tray — the hardest minute of the day.</p>
-          <img class="step-img" src="assets/pieces/red-velvet-1.webp" alt="" loading="lazy">
+          <img class="step-img" src="assets/pieces/red-velvet-1.webp?v=2" alt="" loading="lazy">
         </li>
       </ol>
     </div>
@@ -801,7 +810,7 @@ html.js .story-copy .sp{ opacity: .15; }
       <div class="box-panel" data-reveal style="--y:40px">
         <div class="box-art" aria-hidden="true">
           <span class="box-disc"></span>
-          <img class="box-pack" src="assets/packaging/box.webp" alt="" loading="lazy" width="554" height="640">
+          <img class="box-pack" src="assets/packaging/box.webp?v=2" alt="" loading="lazy" width="554" height="640">
         </div>
         <div class="box-copy">
           <h2 class="display box-title" id="box-title">Six to a box.<br><span class="baloo">Crumbs</span> included.</h2>
@@ -866,7 +875,7 @@ html.js .story-copy .sp{ opacity: .15; }
   'use strict';
 
   const FLAVOURS = [
-    { key: 'choc-chip', name: 'Choc Chip', bg: '#D9B98C', hero: 'assets/heroes/choc-chip-hero.webp',
+    { key: 'choc-chip', name: 'Choc Chip', bg: '#D9B98C', hero: 'assets/heroes/choc-chip-hero.webp?v=2',
       product: { x: 397, y: 157, w: 640 },
       pieces: [
         { item: 2, x: 383, y: 178, w: 104, rot: 0, mirror: false, layer: 'pieces' },
@@ -877,7 +886,7 @@ html.js .story-copy .sp{ opacity: .15; }
         { item: 1, x: -15, y: 590, w: 255, rot: 0, mirror: false, layer: 'corner' },
         { item: 3, x: 1282, y: 40, w: 200, rot: 0, mirror: false, layer: 'corner' }
       ] },
-    { key: 'double-choc', name: 'Double Choc', bg: '#B79C8C', hero: 'assets/heroes/double-choc-hero.webp',
+    { key: 'double-choc', name: 'Double Choc', bg: '#B79C8C', hero: 'assets/heroes/double-choc-hero.webp?v=2',
       product: { x: 345, y: 104, w: 744 },
       pieces: [
         { item: 2, x: 376, y: 170, w: 144, rot: -150, mirror: true, layer: 'pieces' },
@@ -888,7 +897,7 @@ html.js .story-copy .sp{ opacity: .15; }
         { item: 1, x: -10, y: 575, w: 260, rot: 0, mirror: false, layer: 'corner' },
         { item: 3, x: 1285, y: 30, w: 200, rot: 0, mirror: false, layer: 'corner' }
       ] },
-    { key: 'red-velvet', name: 'Red Velvet', bg: '#F2AFC0', hero: 'assets/heroes/red-velvet-hero.webp',
+    { key: 'red-velvet', name: 'Red Velvet', bg: '#F2AFC0', hero: 'assets/heroes/red-velvet-hero.webp?v=2',
       product: { x: 355, y: 116, w: 717 },
       pieces: [
         { item: 1, x: 387, y: 147, w: 123, rot: 0, mirror: false, layer: 'pieces' },
@@ -899,7 +908,7 @@ html.js .story-copy .sp{ opacity: .15; }
         { item: 3, x: 0, y: 585, w: 235, rot: 0, mirror: false, layer: 'corner' },
         { item: 1, x: 1280, y: 30, w: 190, rot: 0, mirror: false, layer: 'corner' }
       ] },
-    { key: 'oatmeal', name: 'Oatmeal', bg: '#E3D2B3', hero: 'assets/heroes/oatmeal-hero.webp',
+    { key: 'oatmeal', name: 'Oatmeal', bg: '#E3D2B3', hero: 'assets/heroes/oatmeal-hero.webp?v=2',
       product: { x: 354, y: 116, w: 730 },
       pieces: [
         { item: 1, x: 372, y: 142, w: 128, rot: 0, mirror: false, layer: 'pieces' },
@@ -999,6 +1008,7 @@ html.js .story-copy .sp{ opacity: .15; }
       hero.className = 'hero';
       hero.alt = '';
       hero.draggable = false;
+      hero.onerror = window.__crumblyImgFallback;
       hero.src = f.hero;
       lProduct.append(hero);
 
@@ -1013,7 +1023,8 @@ html.js .story-copy .sp{ opacity: .15; }
         inner.className = 'piece-inner';
         inner.alt = '';
         inner.draggable = false;
-        inner.src = 'assets/pieces/' + f.key + '-' + def.item + '.webp';
+        inner.onerror = window.__crumblyImgFallback;
+        inner.src = 'assets/pieces/' + f.key + '-' + def.item + '.webp?v=2';
         inner.style.setProperty('--rot', def.rot + 'deg');
         inner.style.animationDuration = (3.2 + Math.random() * 1.8).toFixed(2) + 's';
         inner.style.animationDelay = (-(Math.random() * 4)).toFixed(2) + 's';

@@ -23,6 +23,7 @@ npx serve .
 - `assets/packaging/` — the Crumbly cookie box
 - `assets/fonts/` — Poppins and Baloo 2 (latin WOFF2)
 - `assets/og-image.png` — Open Graph / social preview (1200 × 630)
+- Site images ship as compressed WebP (about 1.6 MB total, down from 12.5 MB of PNG) with the original PNGs kept as automatic fallbacks if a browser can't load WebP.
 
 ## Features
 
