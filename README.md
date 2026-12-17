@@ -30,5 +30,6 @@ npx serve .
 - Manual flavour slideshow (tabs, arrows, keyboard, swipe — no autoplay) with a 970 ms measured panel-wipe transition
 - Scroll parallax on the hero; the giant flavour word rises fastest
 - Flavour cards, story with scroll-linked word reveal and count-up stats, kitchen steps, box section, wholesale CTA and footer
+- Basket drawer: add boxes from the flavour cards, change quantities, keep them across visits in localStorage, then email the order to hello@crumbly.co
 - Floating header after the hero, full-screen mobile menu, responsive layouts, reduced-motion support
 - Open Graph and Twitter card metadata

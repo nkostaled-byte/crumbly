@@ -622,6 +622,93 @@ html.js .story-copy .sp{ opacity: .15; }
   .mobile-menu{ animation: none; }
   .fc-cookie, .fc-bit, .step-img, .site-header, .box-pack{ transition: none; }
 }
+
+/* --- basket --- */
+.basket-count{ display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #B8552F; color: #FBF3E4; font-family: Poppins, system-ui, sans-serif; font-size: 11px; font-weight: 600; line-height: 1; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.basket-count[hidden]{ display: none; }
+.account button{ font-family: inherit; font-weight: inherit; font-size: inherit; color: inherit; padding: 0; }
+.account .basket-link{ display: inline-flex; align-items: center; gap: 7px; transition: opacity .2s ease; }
+.account .basket-link:hover{ opacity: .78; }
+.site-basket{ display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; box-shadow: inset 0 0 0 1px rgba(42,27,18,.18); color: #2A1B12; font: 500 13px/1 Poppins, system-ui, sans-serif; white-space: nowrap; cursor: pointer; transition: background-color .2s ease, transform .2s ease; }
+.site-basket:hover{ background: rgba(42,27,18,.06); }
+.site-basket:active{ transform: scale(.97); }
+.site-basket svg{ width: 18px; height: 18px; flex: none; display: block; }
+.mobile-menu-basket{ display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 50px; margin-top: auto; padding: 12px 22px; border: 1px solid rgba(42,27,18,.2); border-radius: 999px; background: transparent; color: #2A1B12; font: 500 15px/1 Poppins, system-ui, sans-serif; cursor: pointer; }
+.mobile-menu-basket:hover{ background: rgba(42,27,18,.05); }
+.mobile-menu-cta{ margin-top: 10px; }
+@media (max-width: 860px){ .site-basket{ padding: 0 11px; } .site-basket-label{ display: none; } }
+
+/* add-to-basket button on flavour cards */
+.fc-top{ justify-content: space-between; }
+.fc-add{ display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 12px 0 16px; border: 0; border-radius: 999px; background: #221713; color: #FBF3E4; font: 500 12px/1 Poppins, system-ui, sans-serif; letter-spacing: -.005em; white-space: nowrap; cursor: pointer; transition: background-color .25s ease, transform .25s cubic-bezier(.22,1,.36,1); }
+.fc-add:hover{ background: #372219; }
+.fc-add:active{ transform: scale(.96); }
+.fc-add svg{ width: 14px; height: 14px; flex: none; display: block; }
+.fc-add .icon-check{ display: none; }
+.fc-add.is-added .icon-plus{ display: none; }
+.fc-add.is-added .icon-check{ display: block; }
+.fc-add.is-added{ background: #B8552F; }
+
+/* basket drawer */
+html.basket-open, html.basket-open body{ overflow: hidden; }
+.basket-layer{ position: fixed; inset: 0; z-index: 80; visibility: hidden; pointer-events: none; }
+.basket-layer.is-open{ visibility: visible; pointer-events: auto; }
+.basket-overlay{ position: absolute; inset: 0; background: rgba(34,23,19,.5); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); opacity: 0; transition: opacity .4s ease; }
+.basket-layer.is-open .basket-overlay{ opacity: 1; }
+.basket-panel{ position: absolute; top: 0; right: 0; height: 100%; height: 100dvh; width: min(432px, 100vw); display: flex; flex-direction: column; background: #FBF3E4; color: #2A1B12; border-radius: 28px 0 0 28px; box-shadow: -24px 0 60px rgba(34,23,19,.28); transform: translateX(102%); transition: transform .55s cubic-bezier(.22,1,.36,1); overflow: hidden; }
+.basket-layer.is-open .basket-panel{ transform: none; }
+.basket-head{ display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 24px 24px 16px; }
+.basket-title{ margin: 0; font-family: 'Baloo 2', Poppins, sans-serif; font-weight: 800; font-size: 32px; line-height: 1; letter-spacing: -.02em; }
+.basket-sub{ margin: 7px 0 0; font-size: 12.5px; line-height: 1.45; color: rgba(42,27,18,.62); }
+.basket-close{ width: 44px; height: 44px; flex: none; border: 0; border-radius: 50%; background: #221713; color: #FBF3E4; display: grid; place-items: center; cursor: pointer; transition: background-color .25s ease, transform .25s cubic-bezier(.22,1,.36,1); }
+.basket-close:hover{ background: #372219; transform: rotate(6deg); }
+.basket-close:active{ transform: scale(.94); }
+.basket-close svg{ width: 17px; height: 17px; display: block; }
+.basket-body{ flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 0 24px 12px; }
+.basket-empty{ padding: 36px 0 24px; text-align: center; }
+.basket-empty[hidden], .basket-items[hidden], .basket-foot[hidden]{ display: none; }
+.basket-empty-art{ width: 92px; height: 92px; margin: 0 auto 20px; border-radius: 50%; background: #F2DFC6; color: #221713; display: grid; place-items: center; }
+.basket-empty-art svg{ width: 44px; height: 44px; }
+.basket-empty h3{ margin: 0 0 8px; font-family: 'Baloo 2', Poppins, sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -.015em; }
+.basket-empty p{ max-width: 240px; margin: 0 auto 22px; font-size: 13.5px; line-height: 1.55; color: rgba(42,27,18,.68); }
+.basket-browse{ min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: #221713; color: #FBF3E4; font: 500 13px/1 Poppins, system-ui, sans-serif; cursor: pointer; transition: background-color .25s ease, transform .25s ease; }
+.basket-browse:hover{ background: #372219; }
+.basket-browse:active{ transform: scale(.97); }
+.basket-items{ list-style: none; margin: 0; padding: 0; }
+.basket-item{ display: grid; grid-template-columns: 64px minmax(0,1fr); gap: 14px; padding: 16px 0; border-top: 1px solid rgba(42,27,18,.12); }
+.basket-item:first-child{ border-top: 0; padding-top: 8px; }
+.bi-art{ width: 64px; height: 64px; border-radius: 18px; background: var(--bg, #EAD6B8); display: grid; place-items: center; overflow: hidden; }
+.bi-art img{ width: 82%; height: 82%; object-fit: contain; display: block; filter: drop-shadow(0 6px 5px rgba(42,27,18,.18)); }
+.bi-main{ min-width: 0; }
+.bi-top{ display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.bi-name{ margin: 0; font-family: 'Baloo 2', Poppins, sans-serif; font-weight: 800; font-size: 20px; line-height: 1.1; letter-spacing: -.015em; }
+.bi-meta{ margin: 3px 0 0; font-size: 10.5px; font-weight: 500; letter-spacing: .13em; text-transform: uppercase; color: rgba(42,27,18,.56); }
+.bi-remove{ display: inline-flex; align-items: center; height: 44px; margin: -10px 0 -8px; border: 0; background: none; padding: 10px 0; font: 400 12px/1.2 Poppins, system-ui, sans-serif; color: rgba(42,27,18,.62); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; white-space: nowrap; }
+.bi-remove:hover{ color: #B8552F; }
+.bi-controls{ display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.qty{ display: inline-flex; align-items: center; border: 1px solid rgba(42,27,18,.2); border-radius: 999px; background: #F8EFE0; }
+.qty button{ width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: #2A1B12; font: 500 18px/1 Poppins, system-ui, sans-serif; display: grid; place-items: center; cursor: pointer; transition: background-color .2s ease; }
+.qty button:hover:not(:disabled){ background: rgba(42,27,18,.08); }
+.qty button:disabled{ opacity: .3; cursor: default; }
+.qty output{ min-width: 20px; text-align: center; font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.bi-cookies{ font-size: 12px; color: rgba(42,27,18,.62); }
+.basket-foot{ padding: 18px 24px max(22px, env(safe-area-inset-bottom)); border-top: 1px solid rgba(42,27,18,.14); background: #F8EFE0; }
+.basket-total{ display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.basket-total span{ font-size: 10.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: rgba(42,27,18,.58); }
+.basket-total strong{ font-family: 'Baloo 2', Poppins, sans-serif; font-weight: 800; font-size: 21px; line-height: 1.1; letter-spacing: -.015em; text-align: right; }
+.basket-order{ display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 52px; padding: 8px 8px 8px 22px; border-radius: 999px; background: #221713; color: #FBF3E4; text-decoration: none; font: 500 14px/1 Poppins, system-ui, sans-serif; transition: background-color .25s ease, transform .25s ease; }
+.basket-order:hover{ background: #372219; }
+.basket-order:active{ transform: scale(.98); }
+.basket-order .btn-arrow{ width: 36px; height: 36px; background: #FBF3E4; color: #221713; }
+.basket-order .btn-arrow svg{ width: 15px; height: 15px; }
+.basket-note{ margin: 11px 2px 0; font-size: 11.5px; line-height: 1.5; color: rgba(42,27,18,.58); }
+.sr-only{ position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (max-width: 520px){
+  .basket-panel{ width: 100%; border-radius: 0; }
+  .basket-head{ padding: 20px 20px 14px; }
+  .basket-body{ padding: 0 20px 10px; }
+  .basket-foot{ padding: 16px 20px max(18px, env(safe-area-inset-bottom)); }
+}
 </style>
 </head>
 <body>
@@ -632,7 +719,7 @@ html.js .story-copy .sp{ opacity: .15; }
     <header class="nav">
       <a class="logo rise" href="#hero">Crumbly</a>
       <div class="tabs rise" id="tabs" role="tablist" aria-label="Cookie flavours"></div>
-      <div class="account rise"><a href="#">Basket</a><span class="sep" aria-hidden="true">|</span><a href="#stockists">Wholesale</a></div>
+      <div class="account rise"><button class="basket-link" type="button" data-basket-open>Basket <span class="basket-count" data-basket-count hidden>0</span></button><span class="sep" aria-hidden="true">|</span><a href="#stockists">Wholesale</a></div>
     </header>
     <a class="shop rise" href="#flavours">SHOP COOKIES</a>
     <button class="arrow prev rise" type="button" aria-label="Previous flavour">
@@ -654,6 +741,11 @@ html.js .story-copy .sp{ opacity: .15; }
       <a href="#box">Box</a>
       <a href="#stockists">Stockists</a>
     </nav>
+    <button class="site-basket" type="button" data-basket-open aria-label="Open your basket">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8.5h13l-1 10.5a2 2 0 0 1-2 1.8H8.5a2 2 0 0 1-2-1.8L5.5 8.5z"/><path d="M9 9V6.7a3 3 0 0 1 6 0V9"/></svg>
+      <span class="site-basket-label">Basket</span>
+      <span class="basket-count" data-basket-count hidden>0</span>
+    </button>
     <a class="btn btn-primary btn-sm site-cta" href="#flavours">Shop cookies <span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span></a>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu">Menu <span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
   </div>
@@ -671,6 +763,7 @@ html.js .story-copy .sp{ opacity: .15; }
     <a href="#box"><span>04</span>Box</a>
     <a href="#stockists"><span>05</span>Stockists</a>
   </nav>
+  <button class="mobile-menu-basket" type="button" data-basket-open><span>Basket</span><span class="basket-count" data-basket-count hidden>0</span></button>
   <a class="btn btn-primary mobile-menu-cta" href="#flavours">Shop cookies <span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span></a>
 </div>
 
@@ -702,7 +795,7 @@ html.js .story-copy .sp{ opacity: .15; }
 
       <div class="flavour-grid" data-stagger="100" data-stagger-base="60">
         <article class="flavour-card" style="--bg:#D9B98C" data-reveal>
-          <div class="fc-top"><span class="fc-no">01</span></div>
+          <div class="fc-top"><span class="fc-no">01</span><button class="fc-add" type="button" data-add="0" aria-label="Add a box of Choc Chip to basket"><span>Add a box</span><svg class="icon-plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="icon-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.4l3.1 3.1 6.5-6.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
           <div class="fc-media" aria-hidden="true">
             <img class="fc-cookie" src="assets/heroes/choc-chip-hero.webp?v=2" alt="" loading="lazy" width="1024" height="1024">
             <img class="fc-bit" src="assets/pieces/choc-chip-2.webp?v=2" alt="" loading="lazy">
@@ -714,7 +807,7 @@ html.js .story-copy .sp{ opacity: .15; }
           </div>
         </article>
         <article class="flavour-card" style="--bg:#B79C8C" data-reveal>
-          <div class="fc-top"><span class="fc-no">02</span></div>
+          <div class="fc-top"><span class="fc-no">02</span><button class="fc-add" type="button" data-add="1" aria-label="Add a box of Double Choc to basket"><span>Add a box</span><svg class="icon-plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="icon-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.4l3.1 3.1 6.5-6.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
           <div class="fc-media" aria-hidden="true">
             <img class="fc-cookie" src="assets/heroes/double-choc-hero.webp?v=2" alt="" loading="lazy" width="1024" height="1024">
             <img class="fc-bit" src="assets/pieces/double-choc-2.webp?v=2" alt="" loading="lazy">
@@ -726,7 +819,7 @@ html.js .story-copy .sp{ opacity: .15; }
           </div>
         </article>
         <article class="flavour-card" style="--bg:#F2AFC0" data-reveal>
-          <div class="fc-top"><span class="fc-no">03</span></div>
+          <div class="fc-top"><span class="fc-no">03</span><button class="fc-add" type="button" data-add="2" aria-label="Add a box of Red Velvet to basket"><span>Add a box</span><svg class="icon-plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="icon-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.4l3.1 3.1 6.5-6.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
           <div class="fc-media" aria-hidden="true">
             <img class="fc-cookie" src="assets/heroes/red-velvet-hero.webp?v=2" alt="" loading="lazy" width="1024" height="1024">
             <img class="fc-bit" src="assets/pieces/red-velvet-2.webp?v=2" alt="" loading="lazy">
@@ -738,7 +831,7 @@ html.js .story-copy .sp{ opacity: .15; }
           </div>
         </article>
         <article class="flavour-card" style="--bg:#E3D2B3" data-reveal>
-          <div class="fc-top"><span class="fc-no">04</span></div>
+          <div class="fc-top"><span class="fc-no">04</span><button class="fc-add" type="button" data-add="3" aria-label="Add a box of Oatmeal to basket"><span>Add a box</span><svg class="icon-plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="icon-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.4l3.1 3.1 6.5-6.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
           <div class="fc-media" aria-hidden="true">
             <img class="fc-cookie" src="assets/heroes/oatmeal-hero.webp?v=2" alt="" loading="lazy" width="1024" height="1024">
             <img class="fc-bit" src="assets/pieces/oatmeal-2.webp?v=2" alt="" loading="lazy">
@@ -869,6 +962,34 @@ html.js .story-copy .sp{ opacity: .15; }
     </div>
   </div>
 </footer>
+
+<div class="basket-layer" id="basketLayer" aria-hidden="true">
+  <div class="basket-overlay" id="basketOverlay"></div>
+  <aside class="basket-panel" id="basketPanel" role="dialog" aria-modal="true" aria-labelledby="basketTitle">
+    <div class="basket-head">
+      <div>
+        <h2 class="basket-title" id="basketTitle">Your basket</h2>
+        <p class="basket-sub">Six cookies to a box. Mix and match if you like.</p>
+      </div>
+      <button class="basket-close" id="basketClose" type="button" aria-label="Close basket"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></button>
+    </div>
+    <div class="basket-body">
+      <div class="basket-empty" id="basketEmpty">
+        <div class="basket-empty-art" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 8.5h13l-1 10.5a2 2 0 0 1-2 1.8H8.5a2 2 0 0 1-2-1.8L5.5 8.5z"/><path d="M9 9V6.7a3 3 0 0 1 6 0V9"/></svg></div>
+        <h3>Nothing in here yet.</h3>
+        <p>Add a box from the flavours and it will wait here for you.</p>
+        <button class="basket-browse" id="basketBrowse" type="button">Browse the flavours</button>
+      </div>
+      <ul class="basket-items" id="basketItems" hidden></ul>
+    </div>
+    <div class="basket-foot" id="basketFoot" hidden>
+      <div class="basket-total"><span>Total</span><strong id="basketTotal">0 boxes · 0 cookies</strong></div>
+      <a class="basket-order" id="basketOrder" href="mailto:hello@crumbly.co">Email your order <span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span></a>
+      <p class="basket-note">This opens your email app with your order ready to send to hello@crumbly.co.</p>
+    </div>
+  </aside>
+</div>
+<p class="sr-only" id="basketLive" aria-live="polite"></p>
 
 <script>
 (() => {
@@ -1490,6 +1611,161 @@ html.js .story-copy .sp{ opacity: .15; }
     if (reduced.addEventListener) reduced.addEventListener('change', () => { last = -1; update(); });
     update();
   }
+
+  /* ---- basket ---- */
+  const basketLayer = document.getElementById('basketLayer');
+  const basketPanel = document.getElementById('basketPanel');
+  const basketOverlay = document.getElementById('basketOverlay');
+  const basketClose = document.getElementById('basketClose');
+  const basketEmpty = document.getElementById('basketEmpty');
+  const basketItems = document.getElementById('basketItems');
+  const basketFoot = document.getElementById('basketFoot');
+  const basketTotal = document.getElementById('basketTotal');
+  const basketOrder = document.getElementById('basketOrder');
+  const basketBrowse = document.getElementById('basketBrowse');
+  const basketLive = document.getElementById('basketLive');
+  const BASKET_KEY = 'crumbly-basket-v1';
+  const BOX_SIZE = 6;
+  const basketProducts = [...document.querySelectorAll('.flavour-card')].map((card) => ({
+    name: (card.querySelector('.fc-name') || { textContent: '' }).textContent.trim(),
+    bg: card.style.getPropertyValue('--bg') || '#EAD6B8',
+    img: (card.querySelector('.fc-cookie') || { getAttribute: () => '' }).getAttribute('src') || ''
+  }));
+  let basket = Array(basketProducts.length).fill(0);
+  try {
+    const raw = JSON.parse(localStorage.getItem(BASKET_KEY) || 'null');
+    if (Array.isArray(raw)) basket = basket.map((_, i) => Math.max(0, Math.min(99, Math.floor(Number(raw[i])) || 0)));
+  } catch (err) {}
+  let lastBasketFocus = null;
+  let basketAnnounceTimer = null;
+  let basketOpenedAt = 0;
+  const boxesLabel = (n) => n + (n === 1 ? ' box' : ' boxes');
+  const cookiesLabel = (n) => n + (n === 1 ? ' cookie' : ' cookies');
+  const basketCount = () => basket.reduce((a, b) => a + b, 0);
+  const saveBasket = () => { try { localStorage.setItem(BASKET_KEY, JSON.stringify(basket)); } catch (err) {} };
+  const orderHref = (totalBoxes) => {
+    const lines = [];
+    basketProducts.forEach((p, i) => { if (basket[i] > 0) lines.push('- ' + boxesLabel(basket[i]) + ' of ' + p.name); });
+    const body = [
+      'Hi Crumbly,', '',
+      'I would like to order:',
+      ...lines, '',
+      'That is ' + boxesLabel(totalBoxes) + ' (' + cookiesLabel(totalBoxes * BOX_SIZE) + ').', '',
+      'Name:',
+      'Anything else we should know?'
+    ].join('\n');
+    return 'mailto:hello@crumbly.co?subject=' + encodeURIComponent('Cookie order') + '&body=' + encodeURIComponent(body);
+  };
+  const announceBasket = (msg) => {
+    if (!basketLive) return;
+    clearTimeout(basketAnnounceTimer);
+    basketAnnounceTimer = setTimeout(() => { basketLive.textContent = ''; basketLive.textContent = msg; }, 40);
+  };
+  const renderBasket = () => {
+    const totalBoxes = basketCount();
+    document.querySelectorAll('[data-basket-count]').forEach((el) => {
+      el.textContent = String(totalBoxes);
+      el.hidden = totalBoxes === 0;
+    });
+    if (totalBoxes === 0) {
+      basketEmpty.hidden = false;
+      basketItems.hidden = true;
+      basketItems.innerHTML = '';
+      basketFoot.hidden = true;
+      basketTotal.textContent = '0 boxes · 0 cookies';
+      basketOrder.setAttribute('href', 'mailto:hello@crumbly.co');
+      return;
+    }
+    basketEmpty.hidden = true;
+    basketItems.hidden = false;
+    basketFoot.hidden = false;
+    basketItems.innerHTML = basketProducts.map((p, i) => {
+      const qty = basket[i];
+      if (!qty) return '';
+      return '<li class="basket-item" data-item="' + i + '">' +
+        '<div class="bi-art" style="--bg:' + p.bg + '"><img src="' + p.img + '" alt="" width="56" height="56"></div>' +
+        '<div class="bi-main">' +
+          '<div class="bi-top"><div><h3 class="bi-name">' + p.name + '</h3><p class="bi-meta">Box of ' + BOX_SIZE + '</p></div>' +
+          '<button class="bi-remove" type="button" data-basket-action="remove" data-index="' + i + '" aria-label="Remove ' + p.name + ' from basket">Remove</button></div>' +
+          '<div class="bi-controls">' +
+            '<span class="qty" role="group" aria-label="Boxes of ' + p.name + '">' +
+              '<button type="button" data-basket-action="dec" data-index="' + i + '" aria-label="One fewer box of ' + p.name + '"' + (qty <= 1 ? ' disabled' : '') + '>&minus;</button>' +
+              '<output aria-label="' + boxesLabel(qty) + ' of ' + p.name + '">' + qty + '</output>' +
+              '<button type="button" data-basket-action="inc" data-index="' + i + '" aria-label="One more box of ' + p.name + '"' + (qty >= 99 ? ' disabled' : '') + '>+</button>' +
+            '</span>' +
+            '<span class="bi-cookies">' + cookiesLabel(qty * BOX_SIZE) + '</span>' +
+          '</div>' +
+        '</div></li>';
+    }).join('');
+    basketTotal.textContent = boxesLabel(totalBoxes) + ' · ' + cookiesLabel(totalBoxes * BOX_SIZE);
+    basketOrder.setAttribute('href', orderHref(totalBoxes));
+  };
+  const focusableInBasket = () => [...basketPanel.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')].filter((el) => !el.hidden && el.offsetParent !== null);
+  const openBasket = () => {
+    if (basketLayer.classList.contains('is-open')) return;
+    if (!mobileMenu.hidden) closeMenu();
+    lastBasketFocus = document.activeElement;
+    basketOpenedAt = performance.now();
+    basketLayer.classList.add('is-open');
+    basketLayer.setAttribute('aria-hidden', 'false');
+    doc.classList.add('basket-open');
+    requestAnimationFrame(() => basketClose.focus());
+  };
+  const closeBasket = () => {
+    if (!basketLayer.classList.contains('is-open')) return;
+    basketLayer.classList.remove('is-open');
+    basketLayer.setAttribute('aria-hidden', 'true');
+    doc.classList.remove('basket-open');
+    if (lastBasketFocus && typeof lastBasketFocus.focus === 'function') lastBasketFocus.focus();
+  };
+  document.querySelectorAll('[data-basket-open]').forEach((btn) => btn.addEventListener('click', (e) => { e.preventDefault(); openBasket(); }));
+  basketClose.addEventListener('click', closeBasket);
+  basketOverlay.addEventListener('click', () => { if (performance.now() - basketOpenedAt > 450) closeBasket(); });
+  basketBrowse.addEventListener('click', () => {
+    closeBasket();
+    const flavours = document.getElementById('flavours');
+    if (flavours) flavours.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && basketLayer.classList.contains('is-open')) { e.preventDefault(); closeBasket(); }
+  });
+  basketLayer.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab' || !basketLayer.classList.contains('is-open')) return;
+    const items = focusableInBasket();
+    if (!items.length) return;
+    const first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !basketPanel.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && (document.activeElement === last || !basketPanel.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+  });
+  const setBasketQty = (i, qty) => { basket[i] = Math.max(0, Math.min(99, qty)); saveBasket(); renderBasket(); };
+  document.querySelectorAll('[data-add]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const i = Number(btn.dataset.add);
+      const p = basketProducts[i];
+      if (!Number.isInteger(i) || !p) return;
+      setBasketQty(i, Math.min(99, (basket[i] || 0) + 1));
+      btn.classList.add('is-added');
+      setTimeout(() => btn.classList.remove('is-added'), 1200);
+      announceBasket('1 box of ' + p.name + ' added to your basket.');
+      openBasket();
+    });
+  });
+  basketItems.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-basket-action]');
+    if (!btn) return;
+    const i = Number(btn.dataset.index), act = btn.dataset.basketAction, p = basketProducts[i];
+    if (!Number.isInteger(i) || !p) return;
+    const before = basket[i];
+    const next = act === 'inc' ? before + 1 : act === 'dec' ? Math.max(1, before - 1) : act === 'remove' ? 0 : before;
+    if (next === before) return;
+    setBasketQty(i, next);
+    if (next === 0) { announceBasket(p.name + ' removed from your basket.'); basketClose.focus(); return; }
+    announceBasket(p.name + ': ' + boxesLabel(next) + '.');
+    const same = basketItems.querySelector('[data-basket-action="' + act + '"][data-index="' + i + '"]');
+    if (same && !same.disabled) same.focus();
+    else { const more = basketItems.querySelector('[data-basket-action="inc"][data-index="' + i + '"]'); if (more) more.focus(); }
+  });
+  renderBasket();
 
   /* ---- count-up stats ---- */
   const nums = [...document.querySelectorAll('.stat-num[data-count]')];
